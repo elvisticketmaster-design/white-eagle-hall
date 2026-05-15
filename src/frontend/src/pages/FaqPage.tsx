@@ -18,12 +18,12 @@ const FAQ_SECTIONS: FaqSection[] = [
       {
         question: "Is there parking near White Eagle Hall?",
         answer:
-          "Street parking is available on Newark Avenue and surrounding blocks. Several paid garages are within walking distance on Newark Ave and at the Newport Centre Mall. We strongly recommend arriving early on weekend nights, as street parking fills quickly.",
+          "Street parking is available on Newark Avenue and surrounding blocks. We strongly recommend arriving early on weekend nights, as street parking fills quickly.",
       },
       {
         question: "How do I get here by public transit?",
         answer:
-          "White Eagle Hall is a 2-minute walk from the Journal Square PATH station. We strongly encourage guests to take public transportation, especially on weekends. NJ Transit buses also stop along Newark Avenue.",
+          "White Eagle Hall is a 15-20  minute walk from the Journal Square PATH station. We strongly encourage guests to take public transportation, especially on weekends. NJ Transit buses also stop along Newark Avenue.",
       },
     ],
   },
