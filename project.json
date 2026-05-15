@@ -1,0 +1,29 @@
+{
+  "overview": "White Eagle Hall is a full-stack music venue website for a real Jersey City concert venue. It features a public event discovery experience with upcoming shows, ticket purchasing (card via Stripe and crypto ETH/BTC), ticket confirmation with QR codes, and a refund request flow. An admin panel lets venue staff manage events, track orders, handle refunds, and view a sales dashboard — all in one place.",
+  "features": [
+    "Public event listings with date, genre, age restriction, and price",
+    "Just Announced section for highlighted new events",
+    "Individual event detail pages with artist info and ticket purchase",
+    "Built-in ticket sales with Stripe card payments",
+    "Crypto payments (ETH/BTC) with QR code display and admin confirmation",
+    "Ticket confirmation page with unique QR code for entry",
+    "Refund request flow with admin approve/deny",
+    "Admin panel: add/edit/remove events with image upload",
+    "Admin orders view per event with payment method and status",
+    "Sales dashboard with revenue totals per event",
+    "14 real White Eagle Hall events pre-loaded",
+    "Dark moody venue aesthetic throughout"
+  ],
+  "category": "entertainment",
+  "tags": [
+    "music-venue",
+    "event-management",
+    "ticket-sales",
+    "stripe-payments",
+    "crypto-payments",
+    "admin-panel",
+    "dark-theme",
+    "jersey-city"
+  ],
+  "last_updated": "2026-05-15T05:47:35.614Z"
+}

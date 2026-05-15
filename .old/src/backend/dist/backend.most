@@ -1,0 +1,101 @@
+// Version: 1.0.0
+type AgeRestriction__811195122 = {#allAges; #eighteenPlus; #twentyOnePlus};
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type EventId__361868567 = Nat;
+type Event__543096582 =
+  {
+    ageRestriction : AgeRestriction__811195122;
+    artist : Text;
+    date : Timestamp__301639476;
+    doorsTime : Text;
+    genre : Text;
+    id : EventId__361868567;
+    imageUrl : ?Text;
+    isActive : Bool;
+    isJustAnnounced : Bool;
+    priceTiers : [PriceTier__396270736];
+    showTime : Text;
+    supportingActs : [Text];
+    title : Text
+  };
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type OrderId__197865225 = Nat;
+type Order__141779993 =
+  {
+    buyerEmail : Text;
+    buyerName : Text;
+    buyerPhone : Text;
+    createdAt : Timestamp__301639476;
+    cryptoTxHash : ?Text;
+    eventId : EventId__361868567;
+    id : OrderId__197865225;
+    paymentMethod : PaymentMethod__972042942;
+    paymentStatus : PaymentStatus__889961532;
+    quantity : Nat;
+    stripePaymentIntentId : ?Text;
+    ticketCode : Text;
+    tierId : Nat;
+    totalAmount : Nat
+  };
+type PaymentMethod__972042942 = {#btcCrypto; #ethCrypto; #stripe};
+type PaymentStatus__889961532 = {#confirmed; #failed; #pending; #refunded};
+type PriceTier__396270736 =
+  {name : Text; price : Nat; quantity : Nat; sold : Nat};
+type RefundId__622428476 = Nat;
+type RefundRequest__580257242 =
+  {
+    adminComment : ?Text;
+    buyerEmail : Text;
+    createdAt : Timestamp__301639476;
+    id : RefundId__622428476;
+    orderId : OrderId__197865225;
+    reason : Text;
+    status : RefundStatus__545967963;
+    updatedAt : Timestamp__301639476
+  };
+type RefundStatus__545967963 = {#approved; #denied; #pending};
+type StripeConfiguration__87721349 =
+  {allowedCountries : [Text]; secretKey : Text};
+type Timestamp__301639476 = Int;
+type UserRole__1073662873 = {#admin; #guest; #user};
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1073662873>
+    };
+  stable counters :
+    {var nextEventId : Nat; var nextOrderId : Nat; var nextRefundId : Nat};
+  stable events :
+    {
+      var root : Node__46230540<EventId__361868567, Event__543096582>;
+      var size : Nat__490723111
+    };
+  stable orders :
+    {
+      var root : Node__46230540<OrderId__197865225, Order__141779993>;
+      var size : Nat__490723111
+    };
+  stable ordersByTicketCode :
+    {
+      var root : Node__46230540<Text, OrderId__197865225>;
+      var size : Nat__490723111
+    };
+  stable refunds :
+    {
+      var root : Node__46230540<RefundId__622428476, RefundRequest__580257242>;
+      var size : Nat__490723111
+    };
+  stable stripeConfig : {var config : ?StripeConfiguration__87721349}
+};

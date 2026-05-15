@@ -1,0 +1,184 @@
+type http_request_result = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type http_header = 
+ record {
+   name: text;
+   value: text;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type TransformationOutput = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type TransformationInput = 
+ record {
+   context: blob;
+   response: http_request_result;
+ };
+type Timestamp = int;
+type StripeSessionStatus = 
+ variant {
+   completed: record {
+                response: text;
+                userPrincipal: opt text;
+              };
+   failed: record {error: text;};
+ };
+type StripeConfiguration = 
+ record {
+   allowedCountries: vec text;
+   secretKey: text;
+ };
+type ShoppingItem = 
+ record {
+   currency: text;
+   priceInCents: nat;
+   productDescription: text;
+   productName: text;
+   quantity: nat;
+ };
+type SalesDashboard = 
+ record {
+   events: vec EventRevenue;
+   totalOrders: nat;
+   totalRevenue: nat;
+ };
+type RefundStatus = 
+ variant {
+   approved;
+   denied;
+   pending;
+ };
+type RefundRequest = 
+ record {
+   adminComment: opt text;
+   buyerEmail: text;
+   createdAt: Timestamp;
+   id: RefundId;
+   orderId: OrderId;
+   reason: text;
+   status: RefundStatus;
+   updatedAt: Timestamp;
+ };
+type RefundId = nat;
+type PriceTier = 
+ record {
+   name: text;
+   price: nat;
+   quantity: nat;
+   sold: nat;
+ };
+type PaymentStatus = 
+ variant {
+   confirmed;
+   failed;
+   pending;
+   refunded;
+ };
+type PaymentMethod = 
+ variant {
+   btcCrypto;
+   ethCrypto;
+   stripe;
+ };
+type OrderId = nat;
+type Order = 
+ record {
+   buyerEmail: text;
+   buyerName: text;
+   buyerPhone: text;
+   createdAt: Timestamp;
+   cryptoTxHash: opt text;
+   eventId: EventId;
+   id: OrderId;
+   paymentMethod: PaymentMethod;
+   paymentStatus: PaymentStatus;
+   quantity: nat;
+   stripePaymentIntentId: opt text;
+   ticketCode: text;
+   tierId: nat;
+   totalAmount: nat;
+ };
+type EventRevenue = 
+ record {
+   confirmedRevenue: nat;
+   eventId: EventId;
+   eventTitle: text;
+   totalOrders: nat;
+   totalRevenue: nat;
+ };
+type EventId = nat;
+type Event = 
+ record {
+   ageRestriction: AgeRestriction;
+   artist: text;
+   date: Timestamp;
+   doorsTime: text;
+   genre: text;
+   id: EventId;
+   imageUrl: opt text;
+   isActive: bool;
+   isJustAnnounced: bool;
+   priceTiers: vec PriceTier;
+   showTime: text;
+   supportingActs: vec text;
+   title: text;
+ };
+type AgeRestriction = 
+ variant {
+   allAges;
+   eighteenPlus;
+   twentyOnePlus;
+ };
+service : {
+  _initializeAccessControl: () -> ();
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  confirmCryptoPayment: (orderId: OrderId, txHash: text) -> ();
+  createCheckoutSession: (items: vec ShoppingItem, successUrl: text,
+   cancelUrl: text) -> (text);
+  createEvent: (title: text, artist: text, supportingActs: vec text, date:
+   Timestamp, doorsTime: text, showTime: text, genre: text, ageRestriction:
+   AgeRestriction, priceTiers: vec PriceTier, imageUrl: opt text,
+   isJustAnnounced: bool) -> (EventId);
+  createOrder: (eventId: EventId, buyerName: text, buyerEmail: text,
+   buyerPhone: text, quantity: nat, tierId: nat, paymentMethod:
+   PaymentMethod) -> (OrderId);
+  deleteEvent: (id: EventId) -> ();
+  getAllOrders: () -> (vec Order) query;
+  getAllRefundRequests: () -> (vec RefundRequest) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getEvent: (id: EventId) -> (opt Event) query;
+  getEvents: () -> (vec Event) query;
+  getOrder: (id: OrderId) -> (opt Order) query;
+  getOrderByTicketCode: (code: text) -> (opt Order) query;
+  getOrdersForEvent: (eventId: EventId) -> (vec Order) query;
+  getRefundRequestStatus: (id: RefundId) -> (opt RefundRequest) query;
+  getSalesDashboard: () -> (SalesDashboard) query;
+  getStripeSessionStatus: (sessionId: text) -> (StripeSessionStatus);
+  isCallerAdmin: () -> (bool) query;
+  isStripeConfigured: () -> (bool) query;
+  setStripeConfiguration: (config: StripeConfiguration) -> ();
+  submitRefundRequest: (orderId: OrderId, reason: text, buyerEmail: text) ->
+   (RefundId);
+  toggleJustAnnounced: (id: EventId, value: bool) -> ();
+  transform: (input: TransformationInput) -> (TransformationOutput) query;
+  updateEvent: (id: EventId, title: text, artist: text, supportingActs:
+   vec text, date: Timestamp, doorsTime: text, showTime: text, genre: 
+   text, ageRestriction: AgeRestriction, priceTiers: vec PriceTier, imageUrl:
+   opt text) -> ();
+  updateRefundRequestStatus: (id: RefundId, status: RefundStatus,
+   adminComment: opt text) -> ();
+  updateStripePaymentStatus: (orderId: OrderId, paymentIntentId: text,
+   status: PaymentStatus) -> ();
+}
